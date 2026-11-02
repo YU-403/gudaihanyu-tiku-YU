@@ -186,7 +186,7 @@
 ```
 
 > 构建不再由题库目录内的脚本完成，而是复用统一模板：
-> `python <QuizComplete>/build.py --input . --title "《古代漢語》刷題庫" --output .`
+> `python <QuizComplete>/build.py --input . --title "古代漢語練習題庫" --output .`
 
 ---
 

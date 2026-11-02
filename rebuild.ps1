@@ -34,7 +34,7 @@ if ($css -match '</\s*style') { throw "主題檔含樣式結束標籤字面量�
 
 python $skill `
   --input  $root `
-  --title  '《古代漢語》刷題庫' `
+  --title  '古代漢語練習題庫' `
   --output $root `
   --prefix 'quiz_gudaihanyu_'
 
