@@ -226,3 +226,16 @@ D:\Desktop\资料\考试题集\           →   D:\Desktop\临时\古汉语AI题
 | What's the goal? | 用新规范清洗 1141 题并重建网站，保留旧配色 |
 | What have I learned? | 见 findings.md |
 | What have I done? | 见上方记录 |
+
+## 会话续：2026-12-17 文選四篇增量
+
+按 QuizComplete v2.13.2 流程完成一轮正式增量，需求文档见 `REQUIREMENTS.md`。
+
+- 范围：《淮陰侯列傳》《魏其武安侯列傳》《霍光傳》《報孫會宗書》四篇
+- 材料：王力《古代漢語》（校訂重排本）第三冊 Markdown、原 PDF 与 Alpha-RAG「古代汉语」
+- 校准：10 道校准题通过，用户确认“校准通过”
+- 正式出题：4 批共 138 题，分别 42 / 36 / 42 / 18；每篇均分單選、不定項、判斷
+- 质量门：四篇隔离 `--strict-audit` 0 告警；不定项 1/2/3/4 项为 9/16/18/3，全选率 7%
+- 全库重建：2035/2035 题解析成功，61 章、3 板块，`VERSION_HASH` 为 `acc0401b`
+- 未处理范围：既有旧章的历史质量告警仍保留，未混入本轮提交
+- 本轮产物：4 个新题库 Markdown、重建后的 `index.html`、`REQUIREMENTS.md`、README / FACT / progress 更新
