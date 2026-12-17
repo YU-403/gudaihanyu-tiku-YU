@@ -45,6 +45,13 @@ $html = [System.IO.File]::ReadAllText($out, [System.Text.UTF8Encoding]::new($fal
 $marker = '/* ===== 石青主題層（rebuild.ps1 追加）===== */'
 if ($html.Contains($marker)) { throw "index.html 已含主題層，請先確認是否重複建置" }
 
+$faviconMarker = '<!-- rebuild.ps1: inline favicon -->'
+if ($html.Contains($faviconMarker)) { throw "index.html 已含站點圖示，請先確認是否重複建置" }
+$favicon = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%233a5f7d%22/%3E%3Ctext x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2258%22 fill=%22%23f5efe3%22%3E%E6%BC%A2%3C/text%3E%3C/svg%3E">'
+$headEnd = $html.IndexOf('</head>')
+if ($headEnd -lt 0) { throw 'index.html 找不到 </head>，無法注入站點圖示' }
+$html = $html.Substring(0, $headEnd) + $faviconMarker + "`n" + $favicon + "`n" + $html.Substring($headEnd)
+
 $idx = $html.IndexOf('</style>')
 if ($idx -lt 0) { throw "index.html 找不到 </style>，無法追加主題" }
 
@@ -58,6 +65,7 @@ if ($tail -notmatch '--accent:\s*#3a5f7d') { $errors += '主題變數 --accent �
 if ($tail -notmatch '\.q-type\.single\s*\{[^}]*var\(--accent\)') { $errors += '題型標籤未覆蓋' }
 if ($tail -notmatch '#modalExamResult \.modal') { $errors += '結算彈窗加寬未見' }
 if ($html.Substring(0, $idx).Contains($marker)) { $errors += '主題層出現在樣式表前部' }
+if ($html -notmatch '<link rel="icon" href="data:image/svg\+xml') { $errors += '站點圖示未注入' }
 if ($errors.Count) { throw ('主題自檢未通過：' + ($errors -join '；')) }
 
 Write-Host ''
